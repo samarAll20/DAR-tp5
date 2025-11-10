@@ -1,0 +1,22 @@
+module corbaBanque{ //"module" f CORBA kima package f Java
+       struct Compte { //struct f IDL kima class simple f Java
+           long code;
+           float solde;
+           };
+           
+       typedef sequence<Compte> tabComptes; //ya3ni 3malna type jdida esmha tabComptes
+//eli heya liste (ou tableau dynamique) men des objets Compte.
+
+
+       interface IBanqueRemote{ //hethi interface CORBA (kima interface f Java)
+//tchoufha b3d f code serveur ou client.
+//el interface hethi fiha les méthodes elli el client yanjm y3aytelhom 3la serveur.
+          void creeCompte(in Compte cpte);
+          void verser(in float mt,in long code);
+          void retirer(in float mt , in long code);
+          Compte getCompte(in long code);
+          tabComptes getComptes();
+          double conversion(in float mt);
+          };
+          };
+           
